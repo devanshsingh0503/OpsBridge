@@ -3,8 +3,9 @@
 import { apiFetch } from "@/lib/api";
 import { authClient } from "@/lib/auth/client";
 
-/** Retrieve a short-lived Neon Auth EdDSA JWT and exchange it for OpsBridge RLS session cookies. */
-export async function exchangeNeonSessionForOpsBridge(): Promise<string | null> {
+let inflightExchange: Promise<string | null> | null = null;
+
+async function _performExchange(): Promise<string | null> {
   let jwtToken: string | null = null;
 
   try {
@@ -55,4 +56,14 @@ export async function exchangeNeonSessionForOpsBridge(): Promise<string | null> 
     throw new Error(err.detail || "Unable to initialize OpsBridge tenant session");
   }
   return jwtToken;
+}
+
+/** Retrieve a short-lived Neon Auth EdDSA JWT and exchange it for OpsBridge RLS session cookies. */
+export async function exchangeNeonSessionForOpsBridge(): Promise<string | null> {
+  if (!inflightExchange) {
+    inflightExchange = _performExchange().finally(() => {
+      inflightExchange = null;
+    });
+  }
+  return inflightExchange;
 }
