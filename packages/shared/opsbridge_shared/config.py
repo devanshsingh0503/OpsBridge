@@ -1,11 +1,12 @@
 """Environment-driven settings using pydantic-settings."""
 
+import json
 from functools import lru_cache
-from typing import Literal
+from typing import Annotated, Any, Literal
 
 from cryptography.fernet import Fernet
-from pydantic import Field
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import Field, field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 _INSECURE_DEFAULT_FERNET_KEY = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 _INSECURE_DEFAULT_JWT_PREFIX = "change-me"
@@ -53,7 +54,36 @@ class Settings(BaseSettings):
     metrics_auth_token: str = ""
     login_rate_limit_max_attempts: int = 10
     login_rate_limit_window_seconds: int = 300
-    cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
+    cors_origins: Annotated[list[str], NoDecode] = Field(
+        default_factory=lambda: ["http://localhost:3000"]
+    )
+
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def _parse_cors_origins(cls, value: Any) -> list[str]:
+        """Accept JSON array, comma-separated origins, or a single URL string."""
+        if isinstance(value, list):
+            cleaned = [str(item).strip().rstrip("/") for item in value if str(item).strip()]
+            return cleaned or ["http://localhost:3000"]
+        if isinstance(value, str):
+            raw = value.strip()
+            if not raw:
+                return ["http://localhost:3000"]
+            if raw.startswith("["):
+                try:
+                    parsed = json.loads(raw)
+                except json.JSONDecodeError:
+                    parsed = [p.strip().strip("'\"") for p in raw.strip("[]").split(",")]
+                if isinstance(parsed, list):
+                    cleaned = [
+                        str(item).strip().rstrip("/") for item in parsed if str(item).strip()
+                    ]
+                    return cleaned or ["http://localhost:3000"]
+            cleaned = [
+                part.strip().strip("'\"").rstrip("/") for part in raw.split(",") if part.strip()
+            ]
+            return cleaned or ["http://localhost:3000"]
+        return list(value)
 
     # Webhook ingestion & limits
     webhook_max_body_bytes: int = 1_048_576  # 1 MiB

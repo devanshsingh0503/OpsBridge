@@ -76,6 +76,27 @@ def test_runtime_security_validation_rejects_dev_defaults_in_prod() -> None:
         Settings(**{**base_prod, "metrics_auth_token": ""}).validate_runtime_security()
 
 
+@pytest.mark.parametrize(
+    ("raw_cors", "expected"),
+    [
+        ("", ["http://localhost:3000"]),
+        ("https://opsbridge.vercel.app/", ["https://opsbridge.vercel.app"]),
+        (
+            "https://a.vercel.app/, https://b.vercel.app",
+            ["https://a.vercel.app", "https://b.vercel.app"],
+        ),
+        ('["https://opsbridge.vercel.app/"]', ["https://opsbridge.vercel.app"]),
+        ("['https://opsbridge.vercel.app']", ["https://opsbridge.vercel.app"]),
+    ],
+)
+def test_cors_origins_env_parsing_handles_plain_and_json(
+    monkeypatch: pytest.MonkeyPatch, raw_cors: str, expected: list[str]
+) -> None:
+    monkeypatch.setenv("CORS_ORIGINS", raw_cors)
+    settings = Settings(_env_file=None)
+    assert settings.cors_origins == expected
+
+
 async def test_upsert_runbook_reembeds_when_embedding_model_changes() -> None:
     md = "# Postgres Guide\n\n## Mitigation\nCheck pg_stat_activity\n"
     existing = SimpleNamespace(
