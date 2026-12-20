@@ -7,7 +7,7 @@ const nextConfig = {
   async rewrites() {
     if (!backendTarget) return [];
     return [
-      { source: "/api/:path*", destination: `${backendTarget}/api/:path*` },
+      { source: "/api/v1/:path*", destination: `${backendTarget}/api/v1/:path*` },
       { source: "/webhooks/:path*", destination: `${backendTarget}/webhooks/:path*` },
       { source: "/health", destination: `${backendTarget}/health` },
       { source: "/ready", destination: `${backendTarget}/ready` },

@@ -38,7 +38,7 @@ test("next.config.js defines BACKEND_INTERNAL_URL same-origin rewrites", () => {
   const nextConfigPath = path.resolve(SRC_ROOT, "..", "next.config.js");
   const content = fs.readFileSync(nextConfigPath, "utf8");
   assert.equal(content.includes("BACKEND_INTERNAL_URL"), true);
-  assert.equal(content.includes("/api/:path*"), true);
+  assert.equal(content.includes("/api/v1/:path*"), true);
   assert.equal(content.includes("/webhooks/:path*"), true);
 });
 
