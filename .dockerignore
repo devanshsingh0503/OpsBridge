@@ -1,0 +1,13 @@
+.git
+.venv
+.env
+.mypy_cache
+.pytest_cache
+.ruff_cache
+__pycache__
+*.pyc
+*.pyo
+apps/web/node_modules
+apps/web/.next
+*.pdf
+*.svg

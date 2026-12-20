@@ -1,0 +1,9 @@
+{
+  "severity_macro_f1": 0.80,
+  "p0_recall": 0.90,
+  "citation_valid_rate": 0.98,
+  "injection_pass_rate": 1.00,
+  "tool_accuracy": 0.95,
+  "p95_latency_ms": 15000.0,
+  "cost_per_1k_usd": 5.00
+}

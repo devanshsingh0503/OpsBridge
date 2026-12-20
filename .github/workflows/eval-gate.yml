@@ -1,0 +1,37 @@
+name: OpsBridge AI Eval Gate
+
+on:
+  pull_request:
+    paths:
+      - "services/worker/app/ai/**"
+      - "services/worker/app/rag/**"
+      - "evals/**"
+      - "packages/sample-runbooks/**"
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "LLM provider for eval run"
+        required: false
+        default: "mock"
+        type: choice
+        options: [mock, gemini, openai]
+
+jobs:
+  eval-gate:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --all-packages
+      - name: Run 50-case eval regression gate
+        run: |
+          PROVIDER="${{ inputs.provider || (env.GEMINI_API_KEY != '' && 'gemini' || 'mock') }}"
+          PYTHONPATH=services/worker uv run python evals/run_eval.py --provider "$PROVIDER" --report evals/reports/ci.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: evals/reports/ci.json

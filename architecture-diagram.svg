@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2856.6589999999997 633.4250000000001" width="2856.6589999999997" height="633.4250000000001" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="External" data-label="External Providers (Untrusted)">
+  <rect x="943.5849999999999" y="366.725" width="203.62499999999997" height="226.70000000000002" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="943.5849999999999" y="366.725" width="203.62499999999997" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="955.5849999999999" y="380.725" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">External Providers (Untrusted)</text>
+</g>
+<g class="subgraph" data-id="Control" data-label="Control Plane &amp; Edge">
+  <rect x="1460.88" y="373.27500000000003" width="736.8029999999999" height="154.56" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1460.88" y="373.27500000000003" width="736.8029999999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1472.88" y="387.27500000000003" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Control Plane &amp; Edge</text>
+</g>
+<g class="subgraph" data-id="Data" data-label="Data &amp; Messaging Layer">
+  <rect x="2486.999" y="266.8" width="303.6599999999999" height="223.60000000000002" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2486.999" y="266.8" width="303.6599999999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2498.999" y="280.8" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Data &amp; Messaging Layer</text>
+</g>
+<g class="subgraph" data-id="Compute" data-label="Async Worker Plane">
+  <rect x="70" y="200.60000000000002" width="619.6149999999999" height="212.60000000000002" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="70" y="200.60000000000002" width="619.6149999999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="82" y="214.60000000000002" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Async Worker Plane</text>
+</g>
+<g class="subgraph" data-id="Obs" data-label="Quality &amp; Observability">
+  <rect x="1857.036" y="115.80000000000001" width="298.47299999999996" height="195.60000000000002" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1857.036" y="115.80000000000001" width="298.47299999999996" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1869.036" y="129.8" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Quality &amp; Observability</text>
+</g>
+<polyline class="edge" data-from="GH" data-to="GW" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="POST /webhooks/{provider}/{tenant_slug}
+(Raw bytes HMAC)" points="1118.2424999999998,429.175 1189.21,429.17500000000007 1189.21,442.6 1442.88,442.6 1442.88,481.07500000000005 1886.6200000000001,481.075 1886.6200000000001,479.555 1928.5795,479.555" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ST" data-to="GW" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="POST /webhooks/{provider}/{tenant_slug}
+(Raw bytes HMAC)" points="1144.1774999999998,558.975 1189.21,558.975 1189.21,550.325 1442.88,550.325 1442.88,507.07500000000005 1886.6200000000001,507.075 1886.6200000000001,501.075 1928.5795,501.075" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SL" data-to="GW" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="POST /webhooks/{provider}/{tenant_slug}
+(Raw bytes HMAC)" points="1136.0265,494.07500000000005 1886.6200000000001,494.075 1886.6200000000001,490.315 1928.5795,490.315" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="GW" data-to="PG" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Tx: webhooks + outbox + trace_span" points="2187.6425,475.96833333333336 2239.683,475.96833333333336 2239.683,450.985 2456.999,450.985 2456.999,367.3 2502.999,367.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="GW" data-to="RD" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Rate limit check + XADD" points="2187.6425,493.9016666666667 2302.053,493.9016666666667 2302.053,501.58500000000004 2468.999,501.58500000000004 2468.999,440.5 2502.999,440.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RD" data-to="WK" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="XREADGROUP" points="2774.6589999999997,440.50000000000006 2808.6589999999997,440.50000000000006 2808.6589999999997,51.00000000000006 40,51.00000000000006 40,321.4000000000001 86,321.4000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="WK" data-to="PG" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Stale/unacked XAUTOCLAIM + Outbox sweep" points="345.063,321.40000000000003 2444.999,321.40000000000003 2444.999,344.7 2502.999,344.7" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RAG" data-to="PG" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="635.824,359.30000000000007 2432.999,359.30000000000007 2432.999,341.70000000000005 2432.999,341.70000000000005 2432.999,356 2502.999,356" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="LLM" data-to="PG" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Read-only tool calls" points="673.6149999999999,271.5 1827.036,271.5 1827.036,104.80000000000001 2468.999,104.80000000000001 2468.999,322.1 2502.999,322.09999999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="WK" data-to="External" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Approval gate -&gt; Post comment/alert" points="345.063,339.33333333333337 357.063,339.33333333333337 357.063,396.20000000000005 707.6149999999999,396.20000000000005 707.6149999999999,475.62500000000006 943.5849999999999,475.62500000000006" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="WK" data-to="TR" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="345.063,312.4333333333334 369.063,312.4333333333334 369.063,308.40000000000003 1839.036,308.40000000000003 1839.036,268.5 1873.036,268.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="TR" data-to="PG" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="2139.509,268.5 2456.999,268.5 2456.999,333.4 2502.999,333.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EV" data-to="LLM" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Scores accuracy, citations, P95, cost" points="2133.5495,186.70000000000002 2344.4669999999996,186.70000000000002 2344.4669999999996,73 52,73 52,262.53333333333336 393.0630000000001,262.53333333333336" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="UI" data-to="GW" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="JWT/Session + REST/SSE" points="1689.26,444.17500000000007 1886.6200000000001,444.17500000000007 1886.6200000000001,468.7950000000001 1928.5795,468.7950000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="WK" data-to="RAG" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="345.063,330.3666666666667 369.063,330.3666666666667 369.063,359.30000000000007 430.854,359.30000000000007" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="WK" data-to="LLM" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="345.063,303.4666666666667 357.063,303.4666666666667 357.063,280.4666666666667 393.063,280.4666666666667" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="GH" data-to="GW" data-label="POST /webhooks/{provider}/{tenant_slug}
+(Raw bytes HMAC)">
+  <rect x="1197.21" y="419.6" width="213.67000000000002" height="44.6" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1304.045" y="441.90000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)"><tspan x="1304.045" dy="-3.3000000000000007">POST /webhooks/{provider}/{tenant_slug}</tspan><tspan x="1304.045" dy="14.3">(Raw bytes HMAC)</tspan></text>
+</g>
+<g class="edge-label" data-from="ST" data-to="GW" data-label="POST /webhooks/{provider}/{tenant_slug}
+(Raw bytes HMAC)">
+  <rect x="1197.21" y="527.325" width="213.67000000000002" height="44.6" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1304.045" y="549.625" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)"><tspan x="1304.045" dy="-3.3000000000000007">POST /webhooks/{provider}/{tenant_slug}</tspan><tspan x="1304.045" dy="14.3">(Raw bytes HMAC)</tspan></text>
+</g>
+<g class="edge-label" data-from="SL" data-to="GW" data-label="POST /webhooks/{provider}/{tenant_slug}
+(Raw bytes HMAC)">
+  <rect x="1197.21" y="471.07500000000005" width="213.67000000000002" height="44.6" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1304.045" y="493.37500000000006" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)"><tspan x="1304.045" dy="-3.3000000000000007">POST /webhooks/{provider}/{tenant_slug}</tspan><tspan x="1304.045" dy="14.3">(Raw bytes HMAC)</tspan></text>
+</g>
+<g class="edge-label" data-from="GW" data-to="PG" data-label="Tx: webhooks + outbox + trace_span">
+  <rect x="2247.683" y="434.985" width="189.31600000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2342.341" y="450.135" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Tx: webhooks + outbox + trace_span</text>
+</g>
+<g class="edge-label" data-from="GW" data-to="RD" data-label="Rate limit check + XADD">
+  <rect x="2310.053" y="485.58500000000004" width="126.946" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2373.526" y="500.735" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Rate limit check + XADD</text>
+</g>
+<g class="edge-label" data-from="RD" data-to="WK" data-label="XREADGROUP">
+  <rect x="2711.729" y="35.00000000000006" width="88.92999999999999" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2756.194" y="50.150000000000055" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">XREADGROUP</text>
+</g>
+<g class="edge-label" data-from="WK" data-to="PG" data-label="Stale/unacked XAUTOCLAIM + Outbox sweep">
+  <rect x="2205.509" y="305.40000000000003" width="231.48999999999998" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2321.254" y="320.55" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Stale/unacked XAUTOCLAIM + Outbox sweep</text>
+</g>
+<g class="edge-label" data-from="LLM" data-to="PG" data-label="Read-only tool calls">
+  <rect x="2352.4669999999996" y="88.80000000000001" width="108.53200000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2406.7329999999997" y="103.95000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Read-only tool calls</text>
+</g>
+<g class="edge-label" data-from="WK" data-to="External" data-label="Approval gate -&gt; Post comment/alert">
+  <rect x="715.6149999999999" y="459.62500000000006" width="183.97" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="807.5999999999999" y="474.77500000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Approval gate -&gt; Post comment/alert</text>
+</g>
+<g class="edge-label" data-from="EV" data-to="LLM" data-label="Scores accuracy, citations, P95, cost">
+  <rect x="2144.1809999999996" y="57.00000000000001" width="192.28599999999997" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="2240.3239999999996" y="72.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Scores accuracy, citations, P95, cost</text>
+</g>
+<g class="edge-label" data-from="UI" data-to="GW" data-label="JWT/Session + REST/SSE">
+  <rect x="1733.26" y="428.17500000000007" width="145.36" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1805.94" y="443.32500000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">JWT/Session + REST/SSE</text>
+</g>
+<g class="node" data-id="GH" data-label="GitHub Webhooks" data-shape="rectangle">
+  <rect x="972.5524999999999" y="410.725" width="145.69" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1045.3974999999998" y="429.175" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">GitHub Webhooks</text>
+</g>
+<g class="node" data-id="ST" data-label="Stripe Test Webhooks" data-shape="rectangle">
+  <rect x="972.5524999999999" y="540.5250000000001" width="171.62499999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1058.3649999999998" y="558.9750000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Stripe Test Webhooks</text>
+</g>
+<g class="node" data-id="SL" data-label="Slack Events / Alerts" data-shape="rectangle">
+  <rect x="972.5524999999999" y="475.625" width="163.474" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1054.2894999999999" y="494.075" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Slack Events / Alerts</text>
+</g>
+<g class="node" data-id="UI" data-label="Next.js Ops Console
+(RBAC, Waterfall, DLQ, Evals)" data-shape="rectangle">
+  <rect x="1476.88" y="417.27500000000003" width="212.37999999999997" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1583.0700000000002" y="444.175" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1583.0700000000002" dy="-3.9000000000000012">Next.js Ops Console</tspan><tspan x="1583.0700000000002" dy="16.900000000000002">(RBAC, Waterfall, DLQ, Evals)</tspan></text>
+</g>
+<g class="node" data-id="GW" data-label="FastAPI API Gateway
+(HMAC, Idempotency, Rate Limit, Auth)" data-shape="rectangle">
+  <rect x="1928.5795" y="458.035" width="259.0629999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2058.111" y="484.935" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="2058.111" dy="-3.9000000000000012">FastAPI API Gateway</tspan><tspan x="2058.111" dy="16.900000000000002">(HMAC, Idempotency, Rate Limit, Auth)</tspan></text>
+</g>
+<g class="node" data-id="PG" data-label="PostgreSQL 16 + pgvector
+(RLS Tenant Isolation, FTS + HNSW)" data-shape="cylinder">
+  <rect x="2502.999" y="317.8" width="252.39399999999998" height="53.80000000000001" fill="var(--_node-fill)" stroke="none" />
+  <line x1="2502.999" y1="317.8" x2="2502.999" y2="371.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="2755.3929999999996" y1="317.8" x2="2755.3929999999996" y2="371.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="2629.196" cy="371.6" rx="126.19699999999999" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="2629.196" cy="317.8" rx="126.19699999999999" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2629.196" y="344.70000000000005" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="2629.196" dy="-3.9000000000000012">PostgreSQL 16 + pgvector</tspan><tspan x="2629.196" dy="16.900000000000002">(RLS Tenant Isolation, FTS + HNSW)</tspan></text>
+</g>
+<g class="node" data-id="RD" data-label="Redis 7
+(Streams, Consumer Groups, Rate Limit)" data-shape="cylinder">
+  <rect x="2502.999" y="413.6" width="271.6599999999999" height="53.80000000000001" fill="var(--_node-fill)" stroke="none" />
+  <line x1="2502.999" y1="413.6" x2="2502.999" y2="467.40000000000003" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="2774.6589999999997" y1="413.6" x2="2774.6589999999997" y2="467.40000000000003" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="2638.8289999999997" cy="467.40000000000003" rx="135.82999999999996" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="2638.8289999999997" cy="413.6" rx="135.82999999999996" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2638.8289999999997" y="440.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="2638.8289999999997" dy="-3.9000000000000012">Redis 7</tspan><tspan x="2638.8289999999997" dy="16.900000000000002">(Streams, Consumer Groups, Rate Limit)</tspan></text>
+</g>
+<g class="node" data-id="WK" data-label="Python Triage Worker
+(Retry + Jitter, DLQ, Outbox Sweeper)" data-shape="rectangle">
+  <rect x="86" y="294.5" width="259.063" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="215.5315" y="321.4" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="215.5315" dy="-3.9000000000000012">Python Triage Worker</tspan><tspan x="215.5315" dy="16.900000000000002">(Retry + Jitter, DLQ, Outbox Sweeper)</tspan></text>
+</g>
+<g class="node" data-id="RAG" data-label="Hybrid Retriever
+(Vector + BM25/FTS + RRF)" data-shape="rectangle">
+  <rect x="430.854" y="332.40000000000003" width="204.96999999999994" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="533.3389999999999" y="359.3" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="533.3389999999999" dy="-3.9000000000000012">Hybrid Retriever</tspan><tspan x="533.3389999999999" dy="16.900000000000002">(Vector + BM25/FTS + RRF)</tspan></text>
+</g>
+<g class="node" data-id="LLM" data-label="LLM Orchestrator
+(Read-only Tools + Strict Pydantic JSON)" data-shape="rectangle">
+  <rect x="393.063" y="244.60000000000002" width="280.5519999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="533.3389999999999" y="271.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="533.3389999999999" dy="-3.9000000000000012">LLM Orchestrator</tspan><tspan x="533.3389999999999" dy="16.900000000000002">(Read-only Tools + Strict Pydantic JSON)</tspan></text>
+</g>
+<g class="node" data-id="EV" data-label="Eval Harness (pytest)
+(50 Golden Cases -&gt; CI Gate)" data-shape="rectangle">
+  <rect x="1928.5795" y="159.8" width="204.96999999999994" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2031.0645" y="186.70000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="2031.0645" dy="-3.9000000000000012">Eval Harness (pytest)</tspan><tspan x="2031.0645" dy="16.900000000000002">(50 Golden Cases -&gt; CI Gate)</tspan></text>
+</g>
+<g class="node" data-id="TR" data-label="trace_spans + structlog
+(Shared trace_id + Cost/Token ledger)" data-shape="rectangle">
+  <rect x="1873.036" y="241.60000000000002" width="266.47299999999996" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2006.2725" y="268.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="2006.2725" dy="-3.9000000000000012">trace_spans + structlog</tspan><tspan x="2006.2725" dy="16.900000000000002">(Shared trace_id + Cost/Token ledger)</tspan></text>
+</g>
+</svg>

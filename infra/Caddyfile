@@ -1,0 +1,22 @@
+# Single-origin reverse proxy for OpsBridge (automatic HTTPS when DOMAIN is set)
+{$OPSBRIDGE_DOMAIN::80} {
+    encode gzip
+
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+
+    # Intentionally exclude /metrics from public ingress (scrape internally on :8000 / :8001).
+    @backend {
+        path /webhooks/* /api/* /health /ready
+    }
+    handle @backend {
+        reverse_proxy api:8000
+    }
+
+    handle {
+        reverse_proxy web:3000
+    }
+}

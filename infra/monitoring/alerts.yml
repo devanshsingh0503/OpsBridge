@@ -1,0 +1,47 @@
+groups:
+  - name: opsbridge-reliability
+    rules:
+      - alert: OpsBridgeWorkerDown
+        expr: up{job="opsbridge-worker"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "OpsBridge worker metrics probe unreachable"
+          description: "Worker instance {{ $labels.instance }} has been unreachable for >1m."
+
+      - alert: OpsBridgeQueueBacklogHigh
+        expr: opsbridge_queue_depth > 500
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Redis stream backlog growing"
+          description: "opsbridge:jobs queue depth is {{ $value }} (>500 for 5m). Scale worker replicas."
+
+      - alert: OpsBridgeDLQSpike
+        expr: sum(increase(opsbridge_worker_dlq_routed_total[15m])) > 10
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Spike in jobs routed to Dead-Letter Queue"
+          description: "{{ $value }} jobs moved to DLQ in the last 15m; inspect /dlq."
+
+      - alert: OpsBridgeHighHMACFailureRate
+        expr: sum(rate(opsbridge_hmac_failures_total[5m])) > 1
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Elevated webhook HMAC signature verification failures"
+          description: "Potential key rotation mismatch, NTP skew, or unauthorized probing."
+
+      - alert: OpsBridgeHighLLMTriageLatency
+        expr: histogram_quantile(0.95, sum(rate(opsbridge_worker_job_duration_seconds_bucket[10m])) by (le)) > 20
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "P95 AI triage latency exceeds 20s SLA"
+          description: "P95 job latency is {{ $value }}s; check upstream LLM provider health."

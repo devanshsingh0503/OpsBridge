@@ -1,0 +1,85 @@
+name: OpsBridge CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  lint-typecheck-unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --all-packages
+      - run: uv run ruff check .
+      - run: uv run mypy packages/shared/opsbridge_shared
+      - run: uv run mypy services/api/app
+      - run: uv run mypy services/worker/app
+      - run: uv run pytest packages/shared/tests -v
+      - run: PYTHONPATH=services/api uv run pytest services/api/tests -m "not integration" -v
+      - run: PYTHONPATH=services/worker uv run pytest services/worker/tests -m "not integration" -v
+      - run: PYTHONPATH=services/worker uv run python evals/run_eval.py --provider mock
+
+  integration-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: opsbridge
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d opsbridge"
+          --health-interval=5s --health-timeout=5s --health-retries=10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s --health-timeout=3s --health-retries=10
+    env:
+      DATABASE_ADMIN_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/opsbridge
+      DATABASE_URL: postgresql+asyncpg://opsbridge_app:opsbridge_app_dev@localhost:5432/opsbridge
+      REDIS_URL: redis://localhost:6379/0
+      SECRET_ENCRYPTION_KEY: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --all-packages
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - run: PGPASSWORD=postgres psql -h localhost -U postgres -d opsbridge -f infra/postgres/init.sql
+      - run: uv run alembic -c packages/shared/alembic.ini upgrade head
+      - run: uv run python -m opsbridge_shared.seed
+      - run: PYTHONPATH=services/worker uv run python -m app.rag.ingest
+      - run: PYTHONPATH=services/api uv run pytest services/api/tests -m integration -v
+      - run: PYTHONPATH=services/worker uv run pytest services/worker/tests -m integration -v
+
+  web-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: [lint-typecheck-unit]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f infra/Dockerfile.api -t opsbridge-api:ci .
+      - run: docker build -f infra/Dockerfile.worker -t opsbridge-worker:ci .
+      - run: docker build -f infra/Dockerfile.web -t opsbridge-web:ci .
