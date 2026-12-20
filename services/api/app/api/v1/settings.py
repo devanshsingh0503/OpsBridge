@@ -8,6 +8,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import desc, func, or_, select, update
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import IntegrityError
 
 from app.auth import AuthContext, hash_password, require_role
@@ -15,7 +16,14 @@ from opsbridge_shared.config import Settings, get_settings
 from opsbridge_shared.crypto import encrypt_secret, mask_secret
 from opsbridge_shared.db import tenant_session
 from opsbridge_shared.logging import get_logger
-from opsbridge_shared.models import AuditLog, Deployment, IntegrationSecret, Tenant, User
+from opsbridge_shared.models import (
+    AuditLog,
+    AuthIdentity,
+    Deployment,
+    IntegrationSecret,
+    Tenant,
+    User,
+)
 from opsbridge_shared.network import is_safe_outbound_https_url
 from opsbridge_shared.schemas import CredentialProviderName, RoleName
 
@@ -401,6 +409,12 @@ async def create_user(
                 status_code=status.HTTP_409_CONFLICT,
                 detail="User with this email already exists in tenant",
             ) from exc
+
+        await session.execute(
+            pg_insert(AuthIdentity)
+            .values(email=normalized_email, tenant_id=ctx.tenant_id, user_id=user.id)
+            .on_conflict_do_nothing(index_elements=["email"])
+        )
 
         session.add(
             AuditLog(

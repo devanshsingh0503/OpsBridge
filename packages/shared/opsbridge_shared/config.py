@@ -123,6 +123,10 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     anthropic_api_key: str = ""
 
+    # Neon Auth (Managed Better Auth JWKS verification for email/OTP/OAuth session exchange)
+    neon_auth_base_url: str = ""
+    neon_auth_jwks_url: str = ""
+
     # Seed defaults
     seed_default_admin_password: str = "ChangeMe!Admin123"
     seed_default_engineer_password: str = "ChangeMe!Eng123"

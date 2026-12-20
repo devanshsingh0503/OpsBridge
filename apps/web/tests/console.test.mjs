@@ -9,6 +9,7 @@ test("opsbridge_web exposes all required console routes", () => {
   const expectedRoutes = [
     "app/page.tsx",
     "app/login/page.tsx",
+    "app/api/auth/[...path]/route.ts",
     "app/dlq/page.tsx",
     "app/evals/page.tsx",
     "app/settings/page.tsx",
@@ -39,4 +40,10 @@ test("next.config.js defines BACKEND_INTERNAL_URL same-origin rewrites", () => {
   assert.equal(content.includes("BACKEND_INTERNAL_URL"), true);
   assert.equal(content.includes("/api/:path*"), true);
   assert.equal(content.includes("/webhooks/:path*"), true);
+});
+
+test("Neon Auth session exchange wires bearer JWT to /api/v1/auth/neon-exchange", () => {
+  const exchange = fs.readFileSync(path.join(SRC_ROOT, "lib/auth/exchange.ts"), "utf8");
+  assert.equal(exchange.includes("/api/v1/auth/neon-exchange"), true);
+  assert.equal(exchange.includes("Authorization"), true);
 });

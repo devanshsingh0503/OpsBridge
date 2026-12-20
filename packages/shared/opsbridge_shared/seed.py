@@ -10,7 +10,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from opsbridge_shared.config import get_settings
 from opsbridge_shared.crypto import encrypt_secret, mask_secret
 from opsbridge_shared.db import create_engine, create_session_factory, set_tenant_context
-from opsbridge_shared.models import IntegrationSecret, Tenant, User
+from opsbridge_shared.models import AuthIdentity, IntegrationSecret, Tenant, User
 
 ph = PasswordHasher()
 
@@ -57,6 +57,18 @@ async def seed() -> None:
                     .on_conflict_do_nothing(index_elements=["tenant_id", "email"])
                 )
                 await session.execute(user_stmt)
+                seeded_user = (
+                    await session.execute(select(User).where(User.email == email))
+                ).scalar_one()
+                await session.execute(
+                    pg_insert(AuthIdentity)
+                    .values(
+                        email=email.lower(),
+                        tenant_id=tenant.id,
+                        user_id=seeded_user.id,
+                    )
+                    .on_conflict_do_nothing(index_elements=["email"])
+                )
 
             # Seed encrypted webhook signing secrets idempotently.
             for provider in ("github", "stripe", "slack"):

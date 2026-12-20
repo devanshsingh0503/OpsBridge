@@ -2,6 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { apiFetch, type AuthUser } from "@/lib/api";
+import { authClient } from "@/lib/auth/client";
+import { exchangeNeonSessionForOpsBridge } from "@/lib/auth/exchange";
 
 interface AuthContextValue {
   user: AuthUser | null;
@@ -26,8 +28,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const refreshAuth = useCallback(async () => {
     try {
-      const res = await apiFetch("/api/v1/auth/me");
+      let res = await apiFetch("/api/v1/auth/me");
       setApiOnline(true);
+      if (res.status === 401) {
+        try {
+          const exchanged = await exchangeNeonSessionForOpsBridge();
+          if (exchanged) {
+            res = await apiFetch("/api/v1/auth/me");
+          }
+        } catch {
+          // Leave user unauthenticated if Neon session is absent or exchange fails.
+        }
+      }
       if (res.ok) {
         const data: AuthUser = await res.json();
         setUser(data);
@@ -47,6 +59,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await apiFetch("/api/v1/auth/logout", { method: "POST" });
     } catch {
       // Ignore offline error when clearing local state.
+    }
+    try {
+      await authClient.signOut();
+    } catch {
+      // Ignore Neon Auth sign-out errors if no Neon session is active.
     }
     setUser(null);
   }, []);

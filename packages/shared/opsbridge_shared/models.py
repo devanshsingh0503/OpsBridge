@@ -81,6 +81,27 @@ class User(Base):
     )
 
 
+class AuthIdentity(Base):
+    """Non-RLS directory mapping verified external auth / email to (tenant_id, user_id)."""
+
+    __tablename__ = "auth_identities"
+
+    id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    neon_auth_sub: Mapped[str | None] = mapped_column(String(128), nullable=True, unique=True)
+    email: Mapped[str] = mapped_column(String(320), nullable=False, unique=True)
+    tenant_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False
+    )
+    user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
 class IntegrationSecret(Base):
     __tablename__ = "integration_secrets"
 

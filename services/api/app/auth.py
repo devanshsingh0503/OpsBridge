@@ -1,14 +1,17 @@
 """JWT authentication, token revocation, CSRF guard, and RBAC FastAPI dependencies."""
 
 import hmac
+import time
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from typing import Annotated
+from typing import Annotated, Any
+from urllib.parse import urlsplit
 from uuid import UUID, uuid4
 
+import httpx
 import jwt
 from argon2 import PasswordHasher
-from argon2.exceptions import VerifyMismatchError
+from argon2.exceptions import InvalidHashError, VerifyMismatchError
 from fastapi import Cookie, Depends, Header, HTTPException, Request, status
 from redis.asyncio import Redis
 from sqlalchemy import select
@@ -48,8 +51,93 @@ def hash_password(plaintext: str) -> str:
 def verify_password(password_hash: str, plaintext: str) -> bool:
     try:
         return ph.verify(password_hash, plaintext)
-    except VerifyMismatchError:
+    except (VerifyMismatchError, InvalidHashError, ValueError):
         return False
+
+
+_JWKS_CACHE: dict[str, tuple[float, jwt.PyJWKSet]] = {}
+_JWKS_TTL_SECONDS = 300.0
+
+
+def _resolve_neon_auth_endpoints(settings: Settings) -> tuple[str, str]:
+    base_url = settings.neon_auth_base_url.strip().rstrip("/")
+    if not base_url:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Neon Auth is not configured on this backend",
+        )
+    parts = urlsplit(base_url)
+    origin = f"{parts.scheme}://{parts.netloc}"
+    jwks_url = settings.neon_auth_jwks_url.strip() or f"{base_url}/.well-known/jwks.json"
+    return origin, jwks_url
+
+
+async def _fetch_jwks(jwks_url: str, *, force_refresh: bool = False) -> jwt.PyJWKSet:
+    now = time.monotonic()
+    cached = _JWKS_CACHE.get(jwks_url)
+    if not force_refresh and cached is not None and (now - cached[0]) < _JWKS_TTL_SECONDS:
+        return cached[1]
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            resp = await client.get(jwks_url)
+            resp.raise_for_status()
+            jwk_set = jwt.PyJWKSet.from_dict(resp.json())
+    except Exception as exc:
+        logger.warning("neon_auth_jwks_fetch_failed", error=str(exc))
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Unable to fetch Neon Auth signing keys",
+        ) from exc
+    _JWKS_CACHE[jwks_url] = (now, jwk_set)
+    return jwk_set
+
+
+async def verify_neon_auth_jwt(token: str, settings: Settings) -> dict[str, Any]:
+    """Verify a Neon Auth (Managed Better Auth) EdDSA JWT against the branch JWKS."""
+    origin, jwks_url = _resolve_neon_auth_endpoints(settings)
+    try:
+        header = jwt.get_unverified_header(token)
+    except jwt.PyJWTError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Malformed Neon Auth token",
+        ) from exc
+
+    kid = header.get("kid")
+    jwk_set = await _fetch_jwks(jwks_url)
+    signing_key = next((k for k in jwk_set.keys if k.key_id == kid), None) if kid else None
+    if signing_key is None and kid:
+        jwk_set = await _fetch_jwks(jwks_url, force_refresh=True)
+        signing_key = next((k for k in jwk_set.keys if k.key_id == kid), None)
+    if signing_key is None and not kid and len(jwk_set.keys) == 1:
+        signing_key = jwk_set.keys[0]
+    if signing_key is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Unknown Neon Auth signing key",
+        )
+
+    try:
+        payload: dict[str, Any] = jwt.decode(
+            token,
+            key=signing_key.key,
+            algorithms=["EdDSA"],
+            issuer=origin,
+            audience=origin,
+            options={"require": ["sub", "email", "exp", "iss", "aud"]},
+        )
+    except jwt.PyJWTError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or expired Neon Auth token",
+        ) from exc
+
+    if payload.get("banned") is True:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="User account is banned",
+        )
+    return payload
 
 
 def create_access_token(ctx: AuthContext, settings: Settings) -> str:
