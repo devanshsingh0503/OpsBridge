@@ -31,6 +31,18 @@ export async function exchangeNeonSessionForOpsBridge(): Promise<string | null> 
   }
 
   if (!jwtToken) {
+    try {
+      const resp = await fetch("/api/auth/token", { credentials: "include" });
+      if (resp.ok) {
+        const body = (await resp.json()) as { token?: string };
+        if (body?.token) jwtToken = body.token;
+      }
+    } catch {
+      // Final fallback failed.
+    }
+  }
+
+  if (!jwtToken) {
     return null;
   }
 

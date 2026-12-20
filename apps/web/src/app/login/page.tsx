@@ -37,10 +37,6 @@ export default function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    if (user) {
-      router.replace("/");
-      return;
-    }
     const params = new URLSearchParams(window.location.search);
     if (params.get("neon_callback") === "1") {
       setSubmitting(true);
@@ -57,6 +53,10 @@ export default function LoginPage() {
           setError(extractErrorMessage(err, "Unable to complete sign-in"));
         })
         .finally(() => setSubmitting(false));
+      return;
+    }
+    if (user) {
+      router.replace("/");
     }
   }, [user, refreshAuth, router]);
 
